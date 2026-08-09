@@ -81,6 +81,19 @@ the image build fails rather than changing an unrelated account.
 Existing bind mounts keep their current ownership. Adjust their ownership before
 switching IDs; do not make the vault world-writable.
 
+For a bind-mounted vault that contains root-owned files and must be updated by
+the bridge, explicitly opt into root mode by setting **both** build arguments
+to `0`:
+
+```bash
+APP_UID=0 APP_GID=0 docker compose up -d --build
+```
+
+Root mode is intentionally opt-in. It gives the bridge full write access to the
+mounted paths, so use it only for a trusted, dedicated vault mount. Mixed root
+and non-root IDs (for example, `APP_UID=0` with `APP_GID=1000`) are rejected at
+build time.
+
 
 # Configuration
 
